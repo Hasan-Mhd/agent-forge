@@ -72,7 +72,7 @@ Build the web version (served from GitHub Pages under `/agent-forge/`):
 flutter build web --release --base-href /agent-forge/
 ```
 
-On wide screens the web build centres the phone UI in a 560 dp column. Progress is
+The UI is responsive: phones get bottom navigation; from 840 px wide a navigation rail (with the brand from 1200 px), multi-column grids on the tab pages and a centred reading width for lessons, labs and other detail pages. Progress is
 stored in the browser (IndexedDB / localStorage), so it stays on that browser and device.
 
 ## Notes

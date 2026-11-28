@@ -9,6 +9,7 @@ import '../../../core/widgets/widgets.dart';
 import '../lab_catalog.dart';
 import '../widgets/lab_widgets.dart';
 import 'traces.dart';
+import '../../../core/widgets/responsive.dart';
 
 /// Saved answers for one trace: original option indexes (not display order).
 ({int? root, int? fix}) _answers(Map<String, Object?> values, String id) {
@@ -64,7 +65,7 @@ class BugHuntScreen extends ConsumerWidget {
                   ),
                   trailing: const Icon(Icons.chevron_right),
                   onTap: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => BugTraceScreen(trace: b)),
+                    MaterialPageRoute<void>(builder: (_) => ReadableWidth(maxWidth: 960, child: BugTraceScreen(trace: b))),
                   ),
                 ),
               );

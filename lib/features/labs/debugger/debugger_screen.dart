@@ -9,6 +9,7 @@ import '../widgets/lab_widgets.dart';
 import 'challenges.dart';
 import 'live_run.dart';
 import 'lint.dart';
+import '../../../core/widgets/responsive.dart';
 
 class DebuggerScreen extends ConsumerWidget {
   const DebuggerScreen({super.key});
@@ -35,7 +36,7 @@ class DebuggerScreen extends ConsumerWidget {
             subtitle: Text(c.scenario, maxLines: 2, overflow: TextOverflow.ellipsis, style: t.bodySmall),
             trailing: const Icon(Icons.chevron_right),
             onTap: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => DebugChallengeScreen(challenge: c)),
+              MaterialPageRoute<void>(builder: (_) => ReadableWidth(maxWidth: 960, child: DebugChallengeScreen(challenge: c))),
             ),
           ),
         ),

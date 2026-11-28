@@ -6,6 +6,7 @@ import '../../core/router/app_router.dart';
 import '../../core/state/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/responsive.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/curriculum/curriculum.dart';
 import '../../data/curriculum/models.dart';
@@ -13,6 +14,9 @@ import '../../data/models/day.dart';
 import '../../data/models/user_progress.dart';
 import 'widgets/module_visuals.dart';
 import 'widgets/skill_radar.dart';
+
+/// Width from which the dashboard puts the skill radar beside the summary.
+const _wideDashboard = 860.0;
 
 /// Roadmap tab: home dashboard + the 8-module Zero-to-Hero path.
 class RoadmapScreen extends ConsumerWidget {
@@ -36,30 +40,60 @@ class RoadmapScreen extends ConsumerWidget {
                     : 'Track: ${role.label}',
               ),
             ),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
-              sliver: SliverList.list(children: [
+            SliverLayoutBuilder(builder: (context, c) {
+              final summary = [
                 _StatsRow(progress: progress, today: today),
                 const SizedBox(height: 12),
                 _LevelCard(progress: progress, today: today),
                 const SizedBox(height: 12),
                 const _ContinueCard(),
-                const SizedBox(height: 12),
-                const _RadarCard(),
-              ]),
-            ),
+              ];
+              if (c.crossAxisExtent >= _wideDashboard) {
+                // Desktop / tablet landscape: summary on the left, radar on the right.
+                return SliverPadding(
+                  padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                  sliver: SliverToBoxAdapter(
+                    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Expanded(flex: 3, child: Column(children: summary)),
+                      const SizedBox(width: 16),
+                      const Expanded(flex: 2, child: _RadarCard()),
+                    ]),
+                  ),
+                );
+              }
+              return SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, 0),
+                sliver: SliverList.list(children: [
+                  ...summary,
+                  const SizedBox(height: 12),
+                  const _RadarCard(),
+                ]),
+              );
+            }),
             const SliverToBoxAdapter(child: SectionLabel('The path · 8 modules')),
-            SliverPadding(
-              padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
-              sliver: SliverList.separated(
-                itemCount: Curriculum.modules.length,
-                separatorBuilder: (_, _) => const SizedBox(height: 12),
-                itemBuilder: (context, i) {
-                  final m = Curriculum.modules[i];
-                  return ModuleCard(module: m, completed: progress.completedIn(m));
-                },
-              ),
-            ),
+            SliverLayoutBuilder(builder: (context, c) {
+              if (AdaptiveGrid.columnsFor(c.crossAxisExtent - 40, minTileWidth: 380) > 1) {
+                return SliverPadding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  sliver: SliverToBoxAdapter(
+                    child: AdaptiveGrid(minTileWidth: 380, maxColumns: 2, children: [
+                      for (final m in Curriculum.modules) ModuleCard(module: m, completed: progress.completedIn(m)),
+                    ]),
+                  ),
+                );
+              }
+              return SliverPadding(
+                padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
+                sliver: SliverList.separated(
+                  itemCount: Curriculum.modules.length,
+                  separatorBuilder: (_, _) => const SizedBox(height: 12),
+                  itemBuilder: (context, i) {
+                    final m = Curriculum.modules[i];
+                    return ModuleCard(module: m, completed: progress.completedIn(m));
+                  },
+                ),
+              );
+            }),
           ],
         ),
       ),

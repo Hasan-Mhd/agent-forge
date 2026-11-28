@@ -6,6 +6,7 @@ import '../../core/router/app_router.dart';
 import '../../core/state/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/responsive.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/curriculum/models.dart';
 import 'data/projects.dart';
@@ -38,11 +39,9 @@ class ProjectsScreen extends ConsumerWidget {
               ]),
             ),
             const SectionLabel('Projects'),
-            for (final p in portfolioProjects)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: ProjectCard(project: p, done: done(p)),
-              ),
+            AdaptiveGrid(children: [
+              for (final p in portfolioProjects) ProjectCard(project: p, done: done(p)),
+            ]),
           ],
         ),
       ),

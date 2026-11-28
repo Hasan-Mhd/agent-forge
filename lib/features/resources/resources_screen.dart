@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../../core/state/providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/widgets/responsive.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/curriculum/curriculum.dart';
 import '../../data/curriculum/models.dart';
@@ -156,11 +157,9 @@ class _ResourcesScreenState extends ConsumerState<ResourcesScreen> {
                   style: t.bodyMedium,
                 ),
               ),
-            for (final r in items)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 10),
-                child: ResourceCard(resource: r, queued: bookmarks.contains(r.bookmarkId)),
-              ),
+            AdaptiveGrid(spacing: 10, children: [
+              for (final r in items) ResourceCard(resource: r, queued: bookmarks.contains(r.bookmarkId)),
+            ]),
           ],
         ),
       ),

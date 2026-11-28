@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/state/providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/responsive.dart';
 import '../../core/widgets/widgets.dart';
 import 'architecture/scenarios.dart';
 import 'bughunt/traces.dart';
@@ -44,10 +45,9 @@ class LabsScreen extends ConsumerWidget {
               subtitle: 'Hands-on practice that runs offline, no API key needed',
             ),
             const SectionLabel('6 interactive labs'),
-            for (final lab in Lab.values)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: Card(
+            AdaptiveGrid(children: [
+              for (final lab in Lab.values)
+                Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => context.push(Routes.lab(lab.id)),
@@ -64,7 +64,7 @@ class LabsScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-              ),
+            ]),
           ],
         ),
       ),

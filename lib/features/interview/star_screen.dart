@@ -8,6 +8,7 @@ import '../../data/persistence/progress_repository.dart';
 import '../labs/widgets/lab_widgets.dart';
 import '../lesson/widgets/code_block.dart';
 import 'data/behavioral.dart';
+import '../../core/widgets/responsive.dart';
 
 String starStoryId(String questionId) => 'star-$questionId';
 
@@ -41,7 +42,7 @@ class StarListScreen extends ConsumerWidget {
                 subtitle: Text(q.assesses, style: t.bodySmall),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: () => Navigator.of(context).push(
-                  MaterialPageRoute<void>(builder: (_) => StarEditorScreen(question: q)),
+                  MaterialPageRoute<void>(builder: (_) => ReadableWidth(child: StarEditorScreen(question: q))),
                 ),
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/router/app_router.dart';
 import '../../core/state/providers.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/widgets/responsive.dart';
 import '../../core/widgets/widgets.dart';
 import '../../data/models/srs.dart';
 import 'data/behavioral.dart';
@@ -80,10 +81,9 @@ class InterviewScreen extends ConsumerWidget {
           children: [
             const TabHeader(title: 'Interview Prep', subtitle: 'Walk into AI engineer interviews ready'),
             const SectionLabel('Prep hub'),
-            for (final (icon, color, title, desc, route, trailing) in sections)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 12),
-                child: Card(
+            AdaptiveGrid(children: [
+              for (final (icon, color, title, desc, route, trailing) in sections)
+                Card(
                   clipBehavior: Clip.antiAlias,
                   child: InkWell(
                     onTap: () => context.push(route),
@@ -96,7 +96,7 @@ class InterviewScreen extends ConsumerWidget {
                     ),
                   ),
                 ),
-              ),
+            ]),
           ],
         ),
       ),

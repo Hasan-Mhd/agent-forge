@@ -27,6 +27,7 @@ import '../../features/search/search_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/shell/main_shell.dart';
 import '../state/providers.dart';
+import '../widgets/responsive.dart';
 
 abstract final class Routes {
   static const roadmap = '/roadmap';
@@ -70,16 +71,16 @@ final routerProvider = Provider<GoRouter>((ref) {
       return null;
     },
     routes: [
-      GoRoute(path: Routes.onboarding, builder: (_, _) => const OnboardingScreen()),
+      GoRoute(path: Routes.onboarding, builder: (_, _) => const ReadableWidth(maxWidth: 680, child: OnboardingScreen())),
       GoRoute(
         path: Routes.settings,
         parentNavigatorKey: _rootKey,
-        builder: (_, _) => const SettingsScreen(),
+        builder: (_, _) => const ReadableWidth(child: SettingsScreen()),
       ),
       GoRoute(
         path: Routes.search,
         parentNavigatorKey: _rootKey,
-        builder: (_, _) => const SearchScreen(),
+        builder: (_, _) => const ReadableWidth(child: SearchScreen()),
       ),
       StatefulShellRoute.indexedStack(
         builder: (context, state, shell) => MainShell(shell: shell),
@@ -91,7 +92,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: 'module/:id',
-                  builder: (_, s) => ModuleScreen(moduleId: s.pathParameters['id']!),
+                  builder: (_, s) => ReadableWidth(child: ModuleScreen(moduleId: s.pathParameters['id']!)),
                 ),
               ],
             ),
@@ -106,7 +107,7 @@ final routerProvider = Provider<GoRouter>((ref) {
               routes: [
                 GoRoute(
                   path: ':id',
-                  builder: (_, s) => ProjectScreen(projectId: s.pathParameters['id']!),
+                  builder: (_, s) => ReadableWidth(child: ProjectScreen(projectId: s.pathParameters['id']!)),
                 ),
               ],
             ),
@@ -122,22 +123,22 @@ final routerProvider = Provider<GoRouter>((ref) {
       GoRoute(
         path: '/lesson/:id',
         parentNavigatorKey: _rootKey,
-        builder: (_, s) => LessonScreen(lessonId: s.pathParameters['id']!),
+        builder: (_, s) => ReadableWidth(child: LessonScreen(lessonId: s.pathParameters['id']!)),
       ),
       GoRoute(
         path: '/lab/:id',
         parentNavigatorKey: _rootKey,
-        builder: (_, s) => labScreen(s.pathParameters['id']!),
+        builder: (_, s) => ReadableWidth(maxWidth: 960, child: labScreen(s.pathParameters['id']!)),
       ),
       GoRoute(
         path: '/prep/design/:id',
         parentNavigatorKey: _rootKey,
-        builder: (_, s) => DesignCaseScreen(caseId: s.pathParameters['id']!),
+        builder: (_, s) => ReadableWidth(child: DesignCaseScreen(caseId: s.pathParameters['id']!)),
       ),
       GoRoute(
         path: '/prep/:section',
         parentNavigatorKey: _rootKey,
-        builder: (_, s) => prepScreen(s.pathParameters['section']!),
+        builder: (_, s) => ReadableWidth(child: prepScreen(s.pathParameters['section']!)),
       ),
     ],
   );
