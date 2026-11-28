@@ -1,0 +1,50 @@
+name: agent_forge
+description: "AgentForge — offline-first Zero-to-Hero path for AI Automation & Agents Engineers."
+publish_to: 'none'
+version: 1.0.0+7
+
+environment:
+  sdk: ^3.11.5
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_riverpod: ^3.3.2
+  go_router: ^17.5.0
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.3.4
+  shared_preferences: ^2.5.6
+  flutter_markdown_plus: ^1.0.12
+  flutter_highlight: ^0.7.0
+  url_launcher: ^6.3.3
+  fl_chart: ^1.3.2
+  google_fonts: ^8.2.1
+  http: ^1.6.0
+  flutter_secure_storage: ^11.2.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  # Plus Jakarta Sans + JetBrains Mono, bundled from the exact files google_fonts
+  # would download. Runtime fetching is disabled in main(), so fonts work offline.
+  assets:
+    - assets/google_fonts/
+    - assets/icon/icon.png
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icon/icon.png"
+  min_sdk_android: 24
+  adaptive_icon_background: "#0B0F19"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  web:
+    generate: true
+    image_path: "assets/icon/icon.png"
+    background_color: "#0B0F19"
+    theme_color: "#6366F1"
